@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict');
+const E=require('../game.js');
+const roster=Array.from({length:4},(_,i)=>({id:`p${i}`,name:`Игрок ${i}`,token:i,bot:true}));
+const init=()=>E.newGame(roster);
+const action=(s,a,id=E.current(s).id,now=1000,rng=()=>.2)=>E.reduce(s,id,a,now,rng);
+assert.equal(E.BOARD.length,28);
+assert.equal(E.BOARD.filter(x=>x.kind==='corp').length,18);
+for(const [name,currency] of Object.entries({tech:'BTC',bank:'USD',auto:'EUR',energy:'USD',media:'EUR',space:'BTC'})){assert.equal(E.BOARD.filter(x=>x.sector===name&&x.currency===currency).length,3);}
+let s=init();assert(E.validState(s));assert.deepEqual(s.players[0].wallet,{USD:1500,EUR:1500,BTC:1500});assert.throws(()=>action(s,{kind:'end'}));assert.throws(()=>action(s,{kind:'roll'},'p1'));
+s.players[0].position=27;s.laps=2;s.players[0].laps=2;s=action(s,{kind:'roll'});assert.equal(s.players[0].position,3);assert.equal(s.players[0].wallet.USD,1700);assert.equal(s.laps,3);assert.equal(s.marketVersion,1);assert.equal(s.phase,'buy');s=action(s,{kind:'buy'});assert.equal(s.properties[3].owner,'p0');assert.equal(s.players[0].wallet.BTC,1480);assert.equal(s.phase,'roll');
+s=init();s.players[0].position=25;s.phase='roll';s.doubles=2;s=action(s,{kind:'roll'});assert.equal(s.players[0].position,7);assert.equal(s.players[0].jail,1);assert.equal(s.phase,'end');
+s=init();s.players[0].position=1;s.phase='buy';s.players[0].wallet.BTC=0;s=action(s,{kind:'buy',convert:true});assert.equal(s.properties[1].owner,'p0');assert(s.players[0].wallet.USD<1500);assert.equal(s.phase,'end');
+s=init();s.players[0].position=1;s.phase='buy';s=action(s,{kind:'auction'});s=action(s,{kind:'bid',amount:50},'p1',2000);assert.equal(s.auction.deadline,12000);assert.throws(()=>action(s,{kind:'bid',amount:50},'p1',3000));s=action(s,{kind:'auction_tick'},'p0',12000);assert.equal(s.properties[1].owner,'p1');assert.equal(s.players[1].wallet.BTC,1450);
+s=init();for(const i of [1,2,3])s.properties[i].owner='p0';assert(E.monopoly(s,s.players[0],'tech'));s=action(s,{kind:'build',index:1});assert.equal(s.properties[1].level,1);assert.throws(()=>action(s,{kind:'build',index:1}));assert.throws(()=>action(s,{kind:'mortgage',index:2}));s=action(s,{kind:'sell_building',index:1});s=action(s,{kind:'mortgage',index:1});assert.equal(E.rent(s,1),0);s=action(s,{kind:'redeem',index:1});assert(!s.properties[1].mortgaged);
+s=init();s.players[0].position=27;s.properties[1].owner='p1';s.players[0].wallet={USD:0,EUR:0,BTC:0};s.players[0].position=3;s.properties[5].owner='p1';s=action(s,{kind:'roll'},'p0',1000,()=>0);assert(s.players[0].bankrupt);assert.equal(E.current(s).id,'p1');
+s=init();s.players[0].position=3;s.properties[5].owner='p1';s.players[0].wallet.USD=0;s=action(s,{kind:'roll'},'p0',1000,()=>0);assert.equal(s.phase,'debt');s=action(s,{kind:'pay',convert:true});assert.equal(s.phase,'roll');assert(s.players[1].wallet.USD>1500);
+s=init();s.players[0].position=2;s=action(s,{kind:'roll'},'p0',1000,()=>0);assert.equal(s.phase,'event');const saved=JSON.parse(JSON.stringify(s));assert(E.validState(saved));s=action(saved,{kind:'event'});assert.equal(s.phase,'roll');assert(!E.validState({...s,saveVersion:0}));
+let transitions=0,wins=0;for(let run=1;run<=25;run++){let seed=run;const rng=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};let t=init(),now=0;for(let step=0;step<5000&&t.phase!=='finished';step++){now+=1000;let p,a;if(t.phase==='auction'){if(now>=t.auction.deadline){p=t.players.find(x=>!x.bankrupt);a={kind:'auction_tick'};}else for(const x of t.players.filter(x=>!x.bankrupt)){const candidate=E.botAction(t,x,rng);if(candidate){p=x;a=candidate;break;}}if(!a)continue;}else{p=E.current(t);a=E.botAction(t,p,rng);}assert(a,`Bot stalled at ${t.phase}`);t=E.reduce(t,p.id,a,now,rng);assert(E.validState(JSON.parse(JSON.stringify(t))));transitions++;}if(t.phase==='finished')wins++;}
+console.log(`Engine: targeted tests passed; ${transitions} simulated transitions, ${wins}/25 games ended within 5000 steps.`);
