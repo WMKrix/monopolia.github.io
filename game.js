@@ -52,7 +52,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Engine;
 if(typeof document!=='undefined')(()=>{
 const $=id=>document.getElementById(id), el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}, sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const KEYS={solo:'monopoly_solo_save',recent:'monopoly_online_saves',identity:'monopoly_room_keys',active:'monopoly_active_room',nick:'monopoly_nickname'};
-const URL_WS='wss://durak-games.kirill590kuragin590.workers.dev/ws';
+const URL_WS='wss://monopolia.wmkrix2.workers.dev/ws';
 function read(key,fallback=null){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}catch{return fallback;}}
 function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}
 function remove(key){try{localStorage.removeItem(key);}catch{}}
