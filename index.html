@@ -7,20 +7,20 @@
 <link rel="stylesheet" href="style.css"><script src="game.js" defer></script>
 </head>
 <body>
-<header class="brand"><span class="brand-mark">W</span><div><b>WMKRIX GAMES</b><small>MONOPOLY / CORPORATIONS &amp; CURRENCIES</small></div><span id="connection" class="status" aria-live="polite">Офлайн</span></header>
+<header class="brand"><span class="brand-mark">W</span><div><b>WMKRIX GAMES</b><small>MONOPOLY / CORPORATIONS &amp; CURRENCIES</small></div><button type="button" id="access-key" class="key-button" aria-label="Ключи доступа: закрыто" title="Ключи доступа"><span aria-hidden="true">🔑</span><span id="key-label"></span></button><span id="connection" class="status" aria-live="polite">Офлайн</span></header>
 <main>
 <section id="menu" class="screen menu glass">
  <p class="eyebrow">СТРАТЕГИЯ • 2–4 ИГРОКА</p><h1>Монополия<span>Корпорации и валюты</span></h1><p>Постройте империю, управляйте тремя валютами и обойдите конкурентов.</p>
  <label for="nickname">Ваш ник</label><input id="nickname" maxlength="24" autocomplete="nickname" placeholder="Инвестор">
  <div class="mode-grid"><div class="mode"><h2>Онлайн</h2><label for="room-code">Код комнаты</label><input id="room-code" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="0000"><div class="actions"><button id="join" class="primary">Войти</button><button id="create">Создать комнату</button></div></div>
- <div class="mode"><h2>Одиночная игра</h2><label for="bot-count">Соперники</label><select id="bot-count"><option value="1">1 бот</option><option value="2" selected>2 бота</option><option value="3">3 бота</option></select><button id="solo" class="primary">Начать с ботами</button></div></div>
+ <div class="mode"><h2>Одиночная игра</h2><label for="bot-count">Соперники</label><select id="bot-count"><option value="1">1 бот</option><option value="2" selected>2 бота</option><option value="3">3 бота</option></select><label for="bot-difficulty">Сложность</label><select id="bot-difficulty"><option value="easy">Лёгкий 🔒</option><option value="medium">Средний 🔒</option><option value="hard">Сложный 🔒</option></select><button id="solo" class="primary needs-key">Начать с ботами · 🔒 Нужен ключ</button></div></div>
  <div id="solo-save" class="save-card" hidden><h2>Сохранённая партия</h2><p id="save-summary"></p><div class="actions"><button id="continue-solo" class="primary">▶️ Продолжить игру</button><button id="delete-save" class="danger">Удалить сохранение</button></div></div>
  <section id="recent-section" hidden><h2>Недавние онлайн-комнаты</h2><div id="recent-rooms" class="recent"></div></section>
  <p id="menu-error" class="error" role="status"></p>
 </section>
 <section id="lobby" class="screen glass menu" hidden>
  <p class="eyebrow">КОМНАТА ОЖИДАНИЯ</p><h1>Ваш инвестиционный клуб</h1><div class="room-number" id="lobby-code">0000</div><button id="invite">Скопировать ссылку-приглашение</button>
- <h2>Игроки <span id="lobby-count"></span></h2><div id="lobby-players" class="lobby-players"></div><h2>Выберите фишку</h2><div id="token-picker" class="token-picker"></div><p id="lobby-hint" role="status"></p><div class="actions"><button id="start-online" class="primary">Начать игру</button><button id="leave-lobby">В меню</button></div>
+ <h2>Игроки <span id="lobby-count"></span></h2><div id="lobby-players" class="lobby-players"></div><div id="lobby-bot-add" class="lobby-bot-add" hidden><div><label for="lobby-bot-difficulty">Сложность бота</label><select id="lobby-bot-difficulty"><option value="easy">Лёгкий</option><option value="medium">Средний</option><option value="hard">Сложный</option></select></div><button id="add-bot" class="needs-key">+ Добавить бота 🔒</button></div><h2>Выберите фишку</h2><div id="token-picker" class="token-picker"></div><p id="lobby-hint" role="status"></p><div class="actions"><button id="start-online" class="primary">Начать игру</button><button id="leave-lobby">В меню</button></div>
 </section>
 <section id="game" class="screen game" hidden>
  <div class="game-top glass"><div><b id="game-title">Инвестиционный стол</b><small id="turn-label"></small></div><button id="save-exit">💾 Сохранить и выйти</button></div>
@@ -34,4 +34,5 @@
 <dialog id="victory" class="modal glass victory"><div class="trophy">♛</div><p class="eyebrow">ИТОГ ПАРТИИ</p><h2 id="victory-title"></h2><p id="victory-detail"></p><button id="play-again" class="primary">Сыграть ещё раз</button><button id="victory-menu">В меню</button></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <noscript>Для игры необходимо включить JavaScript.</noscript>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"850354c52aa4489fbe2aab7efa2c1124","spa":2}' crossorigin="anonymous"></script>
 </body></html>

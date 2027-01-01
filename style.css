@@ -186,3 +186,39 @@ to{opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
+
+/* Access keys and host-side bot lobby: matching the existing mint/gold glass UI. */
+.brand>div{min-width:0}
+.brand-mark{flex-shrink:0}
+.key-button{margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:.38rem .65rem;font-size:.82rem;white-space:nowrap}
+.key-button #key-label:empty{display:none}
+.key-button+.status{margin-left:0;flex-shrink:0}
+.key-button.key-tier1{color:var(--mint);border-color:var(--mint);background:#6af5ca19;box-shadow:0 0 14px #6af5ca30}
+.key-button.key-tier2{color:var(--gold);border-color:var(--gold);background:#f8cb7819;box-shadow:0 0 14px #f8cb7830}
+.key-button.key-tier2:hover:not(:disabled){border-color:var(--gold)}
+button.needs-key{background:#ffffff0d;color:var(--muted);border-color:var(--line)}
+button.needs-key:hover:not(:disabled){background:#ffffff22;color:var(--text);border-color:var(--gold)}
+.key-statuses{display:grid;gap:8px;margin:12px 0 16px}
+.key-status{border:1px solid var(--line);background:#ffffff06;border-radius:12px;padding:11px}
+.key-status b,.key-status small{display:block}
+.key-status small{margin-top:4px;color:var(--muted)}
+.key-status.unlocked.tier-1{border-color:var(--mint);color:var(--mint)}
+.key-status.unlocked.tier-2{border-color:var(--gold);color:var(--gold)}
+.key-feedback{min-height:1.3em;color:var(--red);font-size:.84rem}
+.key-reset{font-size:.78rem;padding:.42rem .7rem}
+.lobby-bot-add{display:flex;align-items:end;flex-wrap:wrap;gap:8px;border:1px solid var(--line);background:#ffffff06;border-radius:12px;padding:12px;margin:-8px 0 20px}
+.lobby-bot-add>div{flex:1 1 130px;min-width:0}
+.lobby-bot-add select{margin-bottom:0}
+.lobby-bot-add>button{flex:1 1 auto}
+.lobby-bot-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.lobby-bot-name b,.lobby-bot-name small{display:block}
+.lobby-bot-name small{color:var(--muted);font-size:.76rem;margin-top:3px}
+.lobby-person img{flex-shrink:0}
+@media(max-width:480px){
+  .brand{gap:7px}
+  .brand-mark{width:34px;height:34px;font-size:20px}
+  .brand b{font-size:.72rem;letter-spacing:.07em}
+  .key-button{gap:3px;font-size:.73rem;padding:.34rem .42rem;min-height:34px}
+  .key-button+.status{font-size:.68rem;max-width:75px;overflow-wrap:anywhere}
+}
+.key-feedback.success{color:var(--mint)}
