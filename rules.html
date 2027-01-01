@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Правила игры — Монополия: Корпорации и Валюты | WMKRIX GAMES</title>
+  <style>
+    :root {
+      /* Тёмная тема по умолчанию: чёрный -> глубокий зелёный */
+      --bg-gradient: linear-gradient(145deg, #060807 0%, #0a1410 48%, #0f291e 100%);
+      --card-bg: rgba(12, 22, 18, 0.78);
+      --card-border: rgba(106, 245, 202, 0.18);
+      --text-main: #eaf5f0;
+      --text-muted: #a6c2b5;
+      --accent: #6af5ca;
+      --btn-bg: rgba(20, 38, 30, 0.85);
+      --btn-border: rgba(106, 245, 202, 0.32);
+      --btn-hover: rgba(106, 245, 202, 0.16);
+      --primary-bg: #1e7a56;
+      --primary-text: #ffffff;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="light"] {
+      /* Светлая тема: тёплый персиково-жёлтый -> светло-зелёный */
+      --bg-gradient: linear-gradient(145deg, #ffe5b4 0%, #f7e9b7 48%, #c7ebcc 100%);
+      --card-bg: rgba(255, 252, 245, 0.78);
+      --card-border: rgba(34, 102, 68, 0.18);
+      --text-main: #182920;
+      --text-muted: #3d594b;
+      --accent: #197349;
+      --btn-bg: rgba(255, 250, 240, 0.85);
+      --btn-border: rgba(25, 115, 73, 0.28);
+      --btn-hover: rgba(25, 115, 73, 0.12);
+      --primary-bg: #1f8053;
+      --primary-text: #ffffff;
+      --shadow: 0 10px 28px rgba(42, 74, 54, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .rules-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .rules-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 6px 12px 6px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .brand-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      background: var(--primary-bg);
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text strong {
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-text small {
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      background: var(--primary-bg);
+      color: var(--primary-text);
+      border-color: transparent;
+    }
+
+    .btn.primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .theme-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 12px;
+      font-size: 1.25rem;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .rules-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .rules-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    .rules-card p, .rules-card li {
+      margin: 0;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .rules-card ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+    }
+  </style>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('wmkrix_rules_theme');
+      if (saved === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="rules-wrap">
+    <header class="rules-top">
+      <div class="top-left">
+        <a href="index.html" class="btn primary">← Назад в игру</a>
+        <a href="https://wmkrix.github.io/" class="brand-link" title="Перейти на сайт WMKRIX">
+          <span class="brand-badge">W</span>
+          <span class="brand-text">
+            <strong>WMKRIX GAMES</strong>
+            <small>MONOPOLY</small>
+          </span>
+        </a>
+      </div>
+      <button id="theme-toggle" class="btn theme-btn" type="button" aria-label="Переключить тему" title="Переключить тему">☀️</button>
+    </header>
+
+    <h1>Правила игры: Корпорации и Валюты</h1>
+    <p class="subtitle">Экономическая стратегия для 2–4 игроков с тремя независимыми валютами и динамическим курсом.</p>
+
+    <section class="rules-card">
+      <h2>1. Цель игры и лимит кругов</h2>
+      <p>Побеждает последний не обанкротившийся игрок. Если к концу <strong>50-го круга</strong> в игре остаётся несколько участников, победителем становится лидер по суммарному капиталу (наличные во всех валютах по текущему курсу + стоимость корпораций и построек).</p>
+    </section>
+
+    <section class="rules-card">
+      <h2>2. Валюты и зарплата за круг</h2>
+      <ul>
+        <li>В игре используются три валюты: <strong>Доллар ($)</strong>, <strong>Евро (€)</strong> и <strong>Криптокредиты (₿)</strong>.</li>
+        <li>Стартовый капитал каждого игрока: <strong>800$</strong>, <strong>600€</strong> и <strong>500₿</strong>.</li>
+        <li>Каждый проход через клетку «Старт» приносит <strong>+100$</strong>, <strong>+100€</strong> и <strong>+100₿</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="rules-card">
+      <h2>3. Покупка корпораций и аукцион</h2>
+      <ul>
+        <li>Каждая корпорация относится к одной из 6 отраслей и продаётся строго в валюте своей отрасли.</li>
+        <li>Если игрок отказывается от покупки свободной корпорации, она выставляется на <strong>открытый аукцион</strong> на 10 секунд с шагом ставки <strong>+10</strong> или <strong>+50</strong>.</li>
+        <li>При нехватке нужной валюты доступна быстрая автоконвертация из других кошельков по текущему курсу.</li>
+      </ul>
+    </section>
+
+    <section class="rules-card">
+      <h2>4. Монополии, аренда и застройка</h2>
+      <ul>
+        <li>Базовая аренда составляет <strong>24%</strong> от цены корпорации.</li>
+        <li>Собрав все корпорации одной отрасли, владелец удваивает базовую аренду (<strong>×2</strong>) и получает право строить уровни развития.</li>
+        <li>Застройка ведётся строго равномерно по всей отрасли: от 1 до 4 стартапов, затем штаб-квартира (5-й уровень). Множители аренды по уровням: <strong>×2.5 / ×4.5 / ×7.5 / ×11 / ×16</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="rules-card">
+      <h2>5. Валютная биржа и особые клетки</h2>
+      <ul>
+        <li><strong>Обмен валют:</strong> доступен в ваш ход со стандартной комиссией <strong>5%</strong>.</li>
+        <li><strong>Валютная биржа:</strong> попадание на клетку снижает комиссию обмена до <strong>0%</strong> до конца текущего хода.</li>
+        <li><strong>Динамика курсов:</strong> каждые 3 полных круга (по сумме кругов всех игроков) биржа обновляет курсы € и ₿.</li>
+        <li><strong>Налоговая:</strong> списание <strong>250$</strong> в пользу банка.</li>
+        <li><strong>Офшор / Тюрьма:</strong> три дубля подряд отправляют игрока в Офшор с пропуском следующего хода.</li>
+      </ul>
+    </section>
+
+    <section class="rules-card">
+      <h2>6. Долги, залог и банкротство</h2>
+      <ul>
+        <li>Если не хватает средств на обязательный платёж, можно продать уровни развития (за 50% цены постройки) или заложить корпорации без построек (за <strong>50%</strong> их стоимости).</li>
+        <li>Выкуп из залога стоит <strong>110%</strong> от суммы залога (комиссия 10%). Заложенные активы не приносят аренду.</li>
+        <li>Если даже продажа всех активов не покрывает долг, игрок объявляется банкротом, а его имущество переходит кредитору (или освобождается, если долг перед банком).</li>
+      </ul>
+    </section>
+  </main>
+      
+      <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+
+      function syncIcon() {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        btn.textContent = isLight ? '🌙' : '☀️';
+        btn.title = isLight ? 'Включить тёмную тему' : 'Включить светлую тему';
+      }
+
+      syncIcon();
+
+      btn.addEventListener('click', () => {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          root.removeAttribute('data-theme');
+          localStorage.setItem('wmkrix_rules_theme', 'dark');
+        } else {
+          root.setAttribute('data-theme', 'light');
+          localStorage.setItem('wmkrix_rules_theme', 'light');
+        }
+        syncIcon();
+      });
+    })();
+  </script>
+</body>
+</html>
